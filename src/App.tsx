@@ -3,9 +3,11 @@ import {
   HashRouter,
   Routes,
   Route,
+  Navigate,
   Outlet,
   useLocation,
 } from "react-router-dom";
+
 import PingChecker from "./PingChecker";
 import Home from "./pages/Home";
 import NyangNyangDescription from "./pages/NyangNyangDescription";
@@ -14,17 +16,17 @@ import BugReport from "./pages/BugReport";
 import NewsDetail from "./pages/NewsDetail";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
+import Minigames from "./pages/Minigames";
+import ClimbingMinigame from "./pages/ClimbingMinigame";
+import ClimbingMinigamePlay from "./pages/ClimbingMinigamePlay";
+import BirthdayPage from "./pages/BirthdayPage";
+import ServerMaintenanace from "./pages/ServerMaintenance";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ChristmasApp from "./Christmas";
 import NewYearApp from "./NewYear";
-import Minigames from "./pages/Minigames";
-import ClimbingMinigame from "./pages/ClimbingMinigame";
-import ClimbingMinigamePlay from "./pages/ClimbingMinigamePlay";
 import { ErrorBoundary } from "./components/console/ErrorBoundary";
 import { ErrorAlert } from "./components/console/ErrorAlert";
-import BirthdayPage from "./pages/BirthdayPage";
-import ServerMaintenanace from "./pages/ServerMaintenance";
 
 const getSeasonalTheme = () => {
   const now = new Date();
@@ -140,7 +142,8 @@ function App() {
       <ErrorAlert />
       <HashRouter>
         <Routes>
-          <Route path="*" element={<ServerMaintenanace/>} />
+          <Route path="/" element={<ServerMaintenanace/>} />
+          
           {/* Secret Birthday Page (No Navbar/Footer) */}
           <Route path="/secret-birthday" element={<BirthdayPage />} />
           <Route element={<AppLayout />}>
@@ -161,9 +164,8 @@ function App() {
             />
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsOfService />} />
-            {/*<Route path="*" element={<Navigate to="/" replace />} />*/}
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
-          
         </Routes>
       </HashRouter>
     </ErrorBoundary>
