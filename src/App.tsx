@@ -3,7 +3,6 @@ import {
   HashRouter,
   Routes,
   Route,
-  Navigate,
   Outlet,
   useLocation,
 } from "react-router-dom";
