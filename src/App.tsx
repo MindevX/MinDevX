@@ -25,6 +25,7 @@ import ClimbingMinigamePlay from "./pages/ClimbingMinigamePlay";
 import { ErrorBoundary } from "./components/console/ErrorBoundary";
 import { ErrorAlert } from "./components/console/ErrorAlert";
 import BirthdayPage from "./pages/BirthdayPage";
+import ServerMaintenanace from "./pages/ServerMaintenance";
 
 const getSeasonalTheme = () => {
   const now = new Date();
@@ -140,13 +141,14 @@ function App() {
       <ErrorAlert />
       <HashRouter>
         <Routes>
-          {/* Secret Birthday Page (No Navbar/Footer) */}
+          <Route path="*" element={<ServerMaintenanace/>} />
+          {/* Secret Birthday Page (No Navbar/Footer)
           <Route path="/secret-birthday" element={<BirthdayPage />} />
           <Route element={<AppLayout />}>
             <Route path="/" element={<Home />} />
             <Route path="/ping" element={<PingChecker />} />
             <Route path="/nyangnyang" element={<NyangNyangDescription />} />
-            <Route path="/blastloop" element={<BlastLoopDescription />} />
+            <Route path="/blastloop" element={<BlsastLoopDescription />} />
             <Route path="/bugs" element={<BugReport />} />
             <Route path="/news" element={<NewsDetail />} />
             <Route path="/minigames" element={<Minigames />} />
@@ -162,6 +164,7 @@ function App() {
             <Route path="/terms" element={<TermsOfService />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
+          */}
         </Routes>
       </HashRouter>
     </ErrorBoundary>
