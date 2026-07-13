@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Volume2,
@@ -17,9 +17,9 @@ import {
 import { createClient } from "@supabase/supabase-js";
 
 // Supabase 설정 (본인의 Supabase 프로젝트 설정에 맞게 변경해주세요)
-const supabaseUrl = "https://ybmczzcuxyxxfazuesjs.supabase.co";
+const supabaseUrl = "https://aexcbitcylnrokzzbwai.supabase.co";
 const supabaseKey =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlibWN6emN1eHl4eGZhenVlc2pzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwNTM2MzEsImV4cCI6MjA4ODYyOTYzMX0.aBVuwjqAd-mlTOZy7lvL_Mt6kFTD0bm1q_kDefZHxNQ";
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFleGNiaXRjeWxucm9renpid2FpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM5MjQ5NjAsImV4cCI6MjA5OTUwMDk2MH0.63maKzCzHGAU2sM8LL6a-VTCNgohDE2slz8ku6-DaMY";
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 interface BirthdayMessage {
@@ -28,6 +28,12 @@ interface BirthdayMessage {
   content: string;
   created_at: string;
 }
+
+const MYSTERY_BOXES_INITIAL = [
+  { id: 1, opened: false, message: "💝 건강하고 행복한 한 해 되길!", emoji: "💝" },
+  { id: 2, opened: false, message: "🌟 올해는 꿈을 이루는 해!", emoji: "🌟" },
+  { id: 3, opened: false, message: "🎂 생일 축하해!", emoji: "🎂" },
+];
 
 // 입력 폼 최적화를 위한 별도 컴포넌트 (React.memo 사용으로 렌더링 분리)
 const MessageForm = React.memo(
@@ -109,11 +115,10 @@ const BirthdayPage: React.FC = () => {
   const [error, setError] = useState(false);
   const [isFlipped, setIsFlipped] = useState(false);
   const [candles, setCandles] = useState([true, true, true]);
-  const [isPlaying, setIsPlaying] = useState(false);
+    const [isPlaying, setIsPlaying] = useState(false);
   const [showWish, setShowWish] = useState(false);
   const [wishes, setWishes] = useState<string[]>([]);
   const [currentWish, setCurrentWish] = useState("");
-  const [, setShowFireworks] = useState(false);
   const [confetti, setConfetti] = useState<
     { id: number; x: number; color: string }[]
   >([]);
@@ -128,22 +133,7 @@ const BirthdayPage: React.FC = () => {
     [],
   );
   const [newReminder, setNewReminder] = useState({ name: "", date: "" });
-  const [show3DCake, setShow3DCake] = useState(false);
-  const [mysteryBoxes, setMysteryBoxes] = useState([
-    {
-      id: 1,
-      opened: false,
-      message: "💝 건강하고 행복한 한 해 되길!",
-      emoji: "💝",
-    },
-    { id: 2, opened: false, message: "🌟 올해는 꿈을 이루는 해!", emoji: "🌟" },
-    {
-      id: 3,
-      opened: false,
-      message: "🎂 생일 축하해!",
-      emoji: "🎂",
-    },
-  ]);
+  const [mysteryBoxes, setMysteryBoxes] = useState(MYSTERY_BOXES_INITIAL);
   const [showMysteryBoxes, setShowMysteryBoxes] = useState(false);
   const [messages, setMessages] = useState<BirthdayMessage[]>([]);
   const [isSending, setIsSending] = useState(false);
@@ -324,11 +314,9 @@ const BirthdayPage: React.FC = () => {
     if (inputPassword === "admin") {
       setIsUnlocked(true);
       setIsAdmin(true);
-      setTimeout(() => setShowFireworks(true), 1000);
     } else if (inputPassword === "120417") {
       setIsUnlocked(true);
       setIsAdmin(false);
-      setTimeout(() => setShowFireworks(true), 1000);
       // Supabase에 접속 로그 저장
       const { data } = await supabase
         .from("login_logs")
@@ -485,7 +473,7 @@ const BirthdayPage: React.FC = () => {
     setDeleteMsgId(null);
   };
 
-  const allCandlesOff = candles.every((c) => !c);
+  const allCandlesOff = useMemo(() => candles.every((c) => !c), [candles]);
 
   if (!isUnlocked) {
     return (
@@ -866,11 +854,7 @@ const BirthdayPage: React.FC = () => {
               scale: allCandlesOff ? [1, 1.2, 1] : 1,
             }}
             transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-            className="mx-2 cursor-pointer text-7xl"
-            onClick={(e) => {
-              //e.stopPropagation();
-              //setShow3DCake(!show3DCake);
-            }}
+            className="mx-2 text-7xl"
           >
             🎂
           </motion.div>
@@ -916,21 +900,6 @@ const BirthdayPage: React.FC = () => {
           ))}
         </div>
 
-        {/* 3D 케이크 모달 */}
-        <AnimatePresence>
-          {show3DCake && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
-              onClick={(e) => {
-                e.stopPropagation();
-                setShow3DCake(false);
-              }}
-            ></motion.div>
-          )}
-        </AnimatePresence>
 
         {/* 타이틀 */}
         <motion.h1

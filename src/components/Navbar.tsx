@@ -50,7 +50,7 @@ const Navbar: React.FC<NavbarProps> = ({ theme, setTheme, isSeasonal }) => {
     { name: "홈", path: "/" },
     { name: "서버 체크", path: "/ping" },
     { name: "냥냥식당타이쿤", path: "/nyangnyang" },
-    { name: "LogiCity", path: "/blastloop" },
+    { name: "LiteStar", path: "/litestar" },
     { name: "미니게임", path: "/minigames" },
     { name: "뉴스", path: "/news" },
     { name: "버그 제보", path: "/bugs" },

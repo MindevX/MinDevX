@@ -11,7 +11,7 @@ import {
 import PingChecker from "./PingChecker";
 import Home from "./pages/Home";
 import NyangNyangDescription from "./pages/NyangNyangDescription";
-import LogiCityDescription from "./pages/LogiCityDescription";
+import LogiCityDescription from "./pages/LiteStarDescription";
 import BugReport from "./pages/BugReport";
 import NewsDetail from "./pages/NewsDetail";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
@@ -21,12 +21,14 @@ import ClimbingMinigame from "./pages/ClimbingMinigame";
 import ClimbingMinigamePlay from "./pages/ClimbingMinigamePlay";
 import BirthdayPage from "./pages/BirthdayPage";
 import ServerMaintenanace from "./pages/ServerMaintenance";
-import Navbar from "./components/Navbar";
+/*import Navbar from "./components/Navbar";*/
 import Footer from "./components/Footer";
 import ChristmasApp from "./Christmas";
 import NewYearApp from "./NewYear";
+import { LiteStarDashboard } from "./LiteStarDashboard";
 import { ErrorBoundary } from "./components/console/ErrorBoundary";
 import { ErrorAlert } from "./components/console/ErrorAlert";
+import { config } from "./config";
 
 const getSeasonalTheme = () => {
   const now = new Date();
@@ -41,9 +43,15 @@ const getSeasonalTheme = () => {
 
   // 새해 기간: 1월 1일 ~ 1월 15일
   const newYearStart = new Date(year, 0, 1); // 0 = 1월
-  const newYearEnd = new Date(year, 0, 3, 23, 59, 59);
+  const newYearEnd = new Date(year, 0, 31, 23, 59, 59);
   if (now >= newYearStart && now <= newYearEnd) {
     return "newyear";
+  }
+
+  const specialStart = new Date(year, 0, 1); // 0 = 1월
+  const specialEnd = new Date(year, 11, 31, 23, 59, 59);
+  if (now >= specialStart && now <= specialEnd) {
+    return "special";
   }
 
   return null; // 계절 테마 없음
@@ -52,7 +60,7 @@ const getSeasonalTheme = () => {
 // A layout component that includes the Navbar and a placeholder for the page content
 const AppLayout: React.FC = () => {
   const seasonalTheme = getSeasonalTheme();
-  const [manualTheme, setManualTheme] = useState(() => {
+  const [manualTheme, ] = useState(() => {
     const savedTheme = localStorage.getItem("theme");
     // Check system preference if no theme is saved
     if (!savedTheme) {
@@ -89,6 +97,8 @@ const AppLayout: React.FC = () => {
       "bg-gradient-to-b from-green-900 to-black text-white font-['Mountains_of_Christmas']",
     newyear:
       "bg-gradient-to-b from-red-400 via-orange-300 to-yellow-200 text-black font-gowun-dodum",
+    special:
+      "bg-gradient-to-b from-purple-900 via-pink-700 to-red-500 text-white font-['Special_Font']",
   };
 
   const themeClasses = seasonalTheme
@@ -102,13 +112,6 @@ const AppLayout: React.FC = () => {
       {/* Render Snowfall only on the maintenance page */}
       {location.pathname === "/servernotice" && <ChristmasApp />}
       {/* Don't render Navbar and Footer for Final Exam page */}
-      {location.pathname !== "/final-exam" && (
-        <Navbar
-          theme={manualTheme}
-          setTheme={setManualTheme}
-          isSeasonal={!!seasonalTheme}
-        />
-      )}
       {/* 계절별 이펙트 렌더링 */}
       {theme === "christmas" && (
         <>
@@ -120,6 +123,18 @@ const AppLayout: React.FC = () => {
           <NewYearApp />
         </>
       )}
+      {theme === "special" && (
+        <>
+          <LiteStarDashboard />
+        </>
+      )}
+      {/* {location.pathname !== "/final-exam" && (
+        <Navbar
+          theme={manualTheme}
+          setTheme={setManualTheme}
+          isSeasonal={!!seasonalTheme}
+        /> 
+      )}*/} 
       <div className="flex flex-col flex-grow">
         <main
           className={`flex-grow p-3 mx-auto sm:p-4 md:p-6 lg:p-8 max-w-7xl ${
@@ -136,36 +151,35 @@ const AppLayout: React.FC = () => {
 };
 
 function App() {
+  const isMaintenance = config.serverMaintenance;
 
   return (
     <ErrorBoundary>
       <ErrorAlert />
       <HashRouter>
         <Routes>
-          <Route path="/" element={<ServerMaintenanace/>} />
-          
-          {/* Secret Birthday Page (No Navbar/Footer) */}
-          <Route path="/secret-birthday" element={<BirthdayPage />} />
-          <Route element={<AppLayout />}>
-            <Route path="/" element={<Home />} />
-            <Route path="/ping" element={<PingChecker />} />
-            <Route path="/nyangnyang" element={<NyangNyangDescription />} />
-            <Route path="/blastloop" element={<LogiCityDescription />} />
-            <Route path="/bugs" element={<BugReport />} />
-            <Route path="/news" element={<NewsDetail />} />
-            <Route path="/minigames" element={<Minigames />} />
-            <Route
-              path="/climbing-minigame"
-              element={<ClimbingMinigame />}
-            />{" "}
-            <Route
-              path="/climbing-minigame/play"
-              element={<ClimbingMinigamePlay />}
-            />
-            <Route path="/privacy" element={<PrivacyPolicy />} />
-            <Route path="/terms" element={<TermsOfService />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Route>
+          {isMaintenance ? (
+            <Route path="*" element={<ServerMaintenanace />} />
+          ) : (
+            <>
+              {/* Secret Birthday Page (No Navbar/Footer) */}
+              <Route path="/secret-birthday" element={<BirthdayPage />} />
+              <Route path="/" element={<AppLayout />}>
+                <Route index element={<Home />} />
+                <Route path="ping" element={<PingChecker />} />
+                <Route path="nyangnyang" element={<NyangNyangDescription />} />
+                <Route path="litestar" element={<LogiCityDescription />} />
+                <Route path="bugs" element={<BugReport />} />
+                <Route path="news" element={<NewsDetail />} />
+                <Route path="minigames" element={<Minigames />} />
+                <Route path="climbing-minigame" element={<ClimbingMinigame />} />
+                <Route path="climbing-minigame/play" element={<ClimbingMinigamePlay />} />
+                <Route path="privacy" element={<PrivacyPolicy />} />
+                <Route path="terms" element={<TermsOfService />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Route>
+            </>
+          )}
         </Routes>
       </HashRouter>
     </ErrorBoundary>

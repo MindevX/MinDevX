@@ -6,7 +6,7 @@ import {
   ArrowPathIcon,
 } from "@heroicons/react/24/solid";
 
-const TARGET_URL = "https://dorajhhub.github.io/homepage#/ping";
+const TARGET_URL = "https://mindevx.pages.dev";
 
 const PingChecker = () => {
   const [latency, setLatency] = useState<number | null>(null);
