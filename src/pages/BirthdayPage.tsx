@@ -314,7 +314,7 @@ const BirthdayPage: React.FC = () => {
     if (inputPassword === "admin") {
       setIsUnlocked(true);
       setIsAdmin(true);
-    } else if (inputPassword === "120417") {
+    } else if (inputPassword === "120904") {
       setIsUnlocked(true);
       setIsAdmin(false);
       // Supabase에 접속 로그 저장
@@ -922,7 +922,7 @@ const BirthdayPage: React.FC = () => {
           transition={{ delay: 0.5, duration: 1 }}
           className="mb-8 text-xl font-bold text-white/90 md:text-3xl drop-shadow-md"
         >
-          지범아, 생일 축하해! 🎂
+          명준아, 생일 축하해! 🎂
         </motion.h2>
 
         {/* 카드 */}
