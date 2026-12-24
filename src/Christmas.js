@@ -219,7 +219,7 @@ const ChristmasApp = () => {
         {/* 헤더 섹션 */}
         <header className="relative mb-16 space-y-4 text-center">
           <div className="inline-block px-4 py-1 bg-red-600/20 border border-red-500/30 rounded-full text-[10px] font-bold tracking-[0.3em] text-red-400 uppercase">
-            Limited Edition UI 2025
+            Limited Edition UI 2027
           </div>
           <h2 className="text-5xl font-light tracking-tight md:text-7xl">
             Magical{" "}
@@ -292,7 +292,7 @@ const ChristmasApp = () => {
                       <span className="text-red-600">Christmas!</span>
                     </h3>
                     <p className="text-lg font-medium leading-relaxed text-zinc-600">
-                      소중한 당신의 2025년이
+                      소중한 당신의 2027년이
                       <br />
                       행복하게 마무리되길 바라며,
                       <br />
