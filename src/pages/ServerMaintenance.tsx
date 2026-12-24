@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-
 const ServerMaintenance = () => {
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-20 bg-gradient-to-b from-slate-950 via-slate-900 to-black text-white">
@@ -20,28 +18,12 @@ const ServerMaintenance = () => {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-[1fr_auto]">
-            <Link
-              to="/ping"
-              className="inline-flex items-center justify-center rounded-3xl bg-indigo-500 px-6 py-3 text-sm font-semibold text-white shadow-xl shadow-indigo-500/20 transition hover:bg-indigo-400"
-            >
-              서버 상태 확인
-            </Link>
-            <Link
-              to="/"
-              className="inline-flex items-center justify-center rounded-3xl border border-white/10 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
-            >
-              홈으로 돌아가기
-            </Link>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded-3xl bg-slate-900/70 p-4 text-sm text-slate-200 ring-1 ring-white/10">
               <p className="font-semibold text-white">예상 복구</p>
-              <p className="mt-2">10분 이내</p>
-            </div>
-            <div className="rounded-3xl bg-slate-900/70 p-4 text-sm text-slate-200 ring-1 ring-white/10">
-              <p className="font-semibold text-white">지원</p>
-              <p className="mt-2">문의는 깃허브 리포지토리</p>
+              <p className="mt-2">2027년 1월 1일 12시 50분</p>
             </div>
             <div className="rounded-3xl bg-slate-900/70 p-4 text-sm text-slate-200 ring-1 ring-white/10">
               <p className="font-semibold text-white">최신 상태</p>
