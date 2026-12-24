@@ -1,3 +1,3 @@
 export const config = {
-  serverMaintenance: false, // Set to true to enable server maintenance mode
+  serverMaintenance: true, // Set to true to enable server maintenance mode
 };
