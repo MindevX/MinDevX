@@ -199,7 +199,9 @@ function scheduleEventRefresh(callback) {
 
 async function checkServerMaintenance() {
     const maintenancePage = new URL("server-maintenance.html", siteRoot);
-    const onMaintenancePage = window.location.pathname === maintenancePage.pathname;
+    const normalizePath = (path) => path.replace(/\/+$/, "").replace(/\.html$/, "");
+    const onMaintenancePage =
+        normalizePath(window.location.pathname) === normalizePath(maintenancePage.pathname);
 
     try {
         const response = await fetch(new URL("api/Server.json", siteRoot), { cache: "no-store" });
