@@ -1,0 +1,392 @@
+.seasonal-page {
+    overflow-x: hidden;
+}
+
+.seasonal-main {
+    min-height: 100vh;
+}
+
+.seasonal-hero {
+    position: relative;
+    display: grid;
+    min-height: calc(100vh - 140px);
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.seasonal-copy,
+.christmas-copy {
+    position: relative;
+    z-index: 4;
+    width: min(90%, 760px);
+    text-align: center;
+}
+
+.seasonal-eyebrow {
+    margin: 0 0 14px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+}
+
+.seasonal-copy h1,
+.christmas-copy h1 {
+    margin: 0 0 18px;
+    font-size: clamp(42px, 8vw, 88px);
+    line-height: 1.02;
+    letter-spacing: 0;
+}
+
+.seasonal-copy p:last-child,
+.christmas-copy p:last-child {
+    margin: 0 auto;
+    max-width: 620px;
+    font-size: 17px;
+    line-height: 1.75;
+}
+
+.new-year-page {
+    color: #fff8dc;
+    background: radial-gradient(circle at 50% 20%, #a94a3d 0, #4b1c35 36%, #12091d 100%);
+}
+
+.new-year-sun {
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    z-index: 1;
+    width: 260px;
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff6c7 0 20%, #f6b54b 21% 38%, rgba(245, 113, 75, 0.75) 39% 48%, transparent 49%);
+    box-shadow: 0 0 90px rgba(255, 188, 91, 0.35);
+    animation: sun-breathe 4s ease-in-out infinite alternate;
+}
+
+.sky-star,
+.snowflake {
+    position: absolute;
+    left: var(--x);
+    animation-duration: var(--duration);
+    animation-delay: var(--delay);
+    animation-iteration-count: infinite;
+}
+
+.sky-star {
+    top: -10px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff4c9;
+    box-shadow: 0 0 10px #fff4c9;
+    animation-name: sky-fall;
+}
+
+.bell-button {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    z-index: 5;
+    width: 150px;
+    height: 210px;
+    padding: 0;
+    transform: translateX(-50%);
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.bell-rope {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 5px;
+    height: 70px;
+    transform: translateX(-50%);
+    border-radius: 4px;
+    background: #d7ad60;
+}
+
+.bell-body {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    width: 125px;
+    height: 112px;
+    transform: translateX(-50%);
+    border: 3px solid #ffd78a;
+    border-radius: 58% 58% 18% 18%;
+    background: linear-gradient(135deg, #6d2d28, #c28a3a 48%, #5b1d21);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35), inset 0 -12px 20px rgba(64, 20, 19, 0.5);
+}
+
+.bell-clapper {
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    width: 24px;
+    height: 38px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #efcb78;
+}
+
+.bell-button.is-ringing .bell-body {
+    transform-origin: 50% 10%;
+    animation: bell-ring 500ms ease-in-out 3;
+}
+
+.bell-count {
+    position: absolute;
+    bottom: 3%;
+    left: 50%;
+    z-index: 5;
+    transform: translateX(-50%);
+    color: #e8c98b;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.firework-field,
+.seasonal-sky-stars,
+.snow-field,
+.chuseok-lights {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.firework {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: hsl(var(--hue), 90%, 72%);
+    box-shadow:
+        0 -48px hsl(var(--hue), 90%, 72%),
+        34px -34px hsl(var(--hue), 90%, 72%),
+        48px 0 hsl(var(--hue), 90%, 72%),
+        34px 34px hsl(var(--hue), 90%, 72%),
+        0 48px hsl(var(--hue), 90%, 72%),
+        -34px 34px hsl(var(--hue), 90%, 72%),
+        -48px 0 hsl(var(--hue), 90%, 72%),
+        -34px -34px hsl(var(--hue), 90%, 72%);
+    animation: firework-pop 1.6s ease-out forwards;
+}
+
+.christmas-page {
+    color: #f7fbff;
+    background: linear-gradient(150deg, #071d31 0, #12334a 48%, #1e5a55 100%);
+}
+
+.christmas-hero {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    padding-inline: 8%;
+}
+
+.christmas-copy {
+    text-align: left;
+}
+
+.christmas-copy p:last-child {
+    margin: 0;
+}
+
+.snowflake {
+    top: -18px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    filter: blur(0.2px);
+    animation-name: snow-fall;
+}
+
+.christmas-tree {
+    position: relative;
+    z-index: 3;
+    width: 320px;
+    height: 410px;
+}
+
+.tree-star {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    z-index: 6;
+    transform: translateX(-50%);
+    color: #ffe98a;
+    font-size: 54px;
+    filter: drop-shadow(0 0 18px #ffe98a);
+    animation: star-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.tree-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    background: linear-gradient(135deg, #1f6c4b, #0e3e2f);
+}
+
+.tree-layer--top { top: 55px; width: 150px; height: 130px; }
+.tree-layer--middle { top: 135px; width: 220px; height: 155px; }
+.tree-layer--bottom { top: 220px; width: 290px; height: 150px; }
+.tree-trunk { position: absolute; bottom: 12px; left: 50%; width: 64px; height: 62px; transform: translateX(-50%); background: #56391f; }
+
+.tree-light {
+    position: absolute;
+    top: var(--light-y);
+    left: var(--light-x);
+    z-index: 5;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #fff08a;
+    box-shadow: 0 0 12px #fff08a;
+    animation: light-twinkle 1.2s var(--light-delay) ease-in-out infinite alternate;
+}
+
+.christmas-peak .christmas-hero { background: radial-gradient(circle at 70% 35%, rgba(218, 53, 67, 0.22), transparent 35%); }
+.christmas-peak .tree-light { width: 12px; height: 12px; background: #ff9e9e; box-shadow: 0 0 18px #ffd8a1; }
+
+.christmas-countdown {
+    position: absolute;
+    right: 5%;
+    bottom: 6%;
+    z-index: 7;
+    display: grid;
+    min-width: 220px;
+    padding: 14px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 6px;
+    background: rgba(5, 21, 34, 0.72);
+    backdrop-filter: blur(10px);
+}
+
+.christmas-countdown span { color: #b8cbd1; font-size: 12px; }
+.christmas-countdown strong { margin-top: 4px; font-size: 26px; font-variant-numeric: tabular-nums; }
+
+.chuseok-page {
+    color: #3d2b1d;
+    background: linear-gradient(180deg, #71819b 0, #b57b64 52%, #e6b66c 100%);
+}
+
+.chuseok-hero { place-items: start center; }
+
+.chuseok-moon {
+    position: absolute;
+    top: 12%;
+    right: 10%;
+    z-index: 2;
+    width: 220px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff1c7;
+    box-shadow: 0 0 70px rgba(255, 239, 188, 0.72);
+    animation: moon-glow 5s ease-in-out infinite alternate;
+}
+
+.chuseok-mountains {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 42%;
+    background: linear-gradient(150deg, transparent 24%, rgba(72, 63, 54, 0.4) 25% 50%, transparent 51%), linear-gradient(210deg, transparent 30%, rgba(78, 69, 57, 0.55) 31% 58%, transparent 59%);
+}
+
+.chuseok-lights .wish-light {
+    position: absolute;
+    bottom: 12%;
+    left: var(--x);
+    width: 18px;
+    height: 22px;
+    border-radius: 50% 50% 45% 45%;
+    background: #f8cf72;
+    box-shadow: 0 0 18px #f7b84b;
+    animation: lantern-rise var(--duration) var(--delay) ease-in-out infinite;
+}
+
+.hanok {
+    position: absolute;
+    bottom: 12%;
+    left: 8%;
+    z-index: 3;
+    width: 260px;
+    height: 150px;
+}
+
+.hanok-roof {
+    position: absolute;
+    top: 20px;
+    width: 260px;
+    height: 70px;
+    border-radius: 50% 50% 8px 8px;
+    background: #4c3a2d;
+    clip-path: polygon(50% 0, 100% 68%, 92% 100%, 8% 100%, 0 68%);
+}
+
+.hanok-room {
+    position: absolute;
+    bottom: 0;
+    left: 28px;
+    width: 204px;
+    height: 90px;
+    border: 8px solid #6a4a32;
+    background: linear-gradient(90deg, #8d6542 50%, transparent 50%);
+}
+
+.chuseok-gifts {
+    position: absolute;
+    right: 9%;
+    bottom: 12%;
+    z-index: 4;
+    display: flex;
+    gap: 9px;
+}
+
+.songpyeon {
+    display: block;
+    width: 58px;
+    height: 38px;
+    border-radius: 50% 50% 44% 44%;
+    background: #f3e1ae;
+    box-shadow: 0 8px 14px rgba(74, 51, 35, 0.2);
+}
+.songpyeon--two { background: #d5bca4; }
+.songpyeon--three { background: #9dc89c; }
+
+@keyframes sun-breathe { from { transform: translateX(-50%) scale(0.94); } to { transform: translateX(-50%) scale(1.05); } }
+@keyframes sky-fall { to { transform: translateY(110vh); opacity: 0.25; } }
+@keyframes bell-ring { 0%, 100% { transform: translateX(-50%) rotate(0); } 25% { transform: translateX(-50%) rotate(-7deg); } 75% { transform: translateX(-50%) rotate(7deg); } }
+@keyframes firework-pop { from { transform: scale(0.15); opacity: 1; } to { transform: scale(1.15); opacity: 0; } }
+@keyframes snow-fall { to { transform: translate(var(--x), 110vh) rotate(360deg); } }
+@keyframes star-pulse { to { transform: translateX(-50%) scale(1.18) rotate(12deg); } }
+@keyframes light-twinkle { to { opacity: 0.35; transform: scale(0.7); } }
+@keyframes moon-glow { to { transform: scale(1.04); box-shadow: 0 0 100px rgba(255, 239, 188, 0.9); } }
+@keyframes lantern-rise { 0%, 100% { transform: translateY(20px); opacity: 0.5; } 50% { transform: translateY(-90px); opacity: 1; } }
+
+@media (max-width: 720px) {
+    .seasonal-hero { min-height: 680px; }
+    .christmas-hero { grid-template-columns: minmax(0, 1fr); align-content: center; padding-top: 80px; }
+    .christmas-copy { text-align: center; }
+    .christmas-copy p:last-child { margin-inline: auto; }
+    .christmas-tree { width: 260px; height: 340px; transform: scale(0.88); }
+    .tree-layer--bottom { width: 250px; }
+    .christmas-countdown { right: 16px; bottom: 18px; min-width: 190px; }
+    .chuseok-moon { width: 150px; right: 5%; }
+    .hanok { width: 200px; left: -30px; }
+    .chuseok-gifts { right: 4%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .seasonal-page *, .seasonal-page *::before, .seasonal-page *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

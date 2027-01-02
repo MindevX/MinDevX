@@ -257,6 +257,195 @@ main {
     line-height: 1.5;
 }
 
+body.seasonal-global-new-year {
+    background:
+        radial-gradient(circle at 90% 8%, rgba(245, 182, 86, 0.14), transparent 24%),
+        linear-gradient(145deg, #fffaf2, #f7eee7 58%, #f5f1ea);
+}
+
+body.seasonal-global-christmas {
+    background:
+        radial-gradient(circle at 92% 8%, rgba(196, 227, 223, 0.22), transparent 22%),
+        linear-gradient(145deg, #f5f8f7, #eef4f1 58%, #f7f8f4);
+}
+
+body.seasonal-global-chuseok {
+    background:
+        radial-gradient(circle at 92% 8%, rgba(244, 199, 116, 0.18), transparent 22%),
+        linear-gradient(145deg, #faf7ef, #f3ede2 58%, #f7f4eb);
+}
+
+.seasonal-global-banner {
+    position: relative;
+    z-index: 95;
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 58px;
+    padding: 8px max(24px, calc((100vw - 1120px) / 2));
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.seasonal-global-banner[data-season="newYear"] {
+    background: linear-gradient(90deg, #651e2c, #b05a3d 58%, #8b3e45);
+}
+
+.seasonal-global-banner[data-season="christmas"] {
+    background: linear-gradient(90deg, #123b36, #1f6553 58%, #2f7a66);
+}
+
+.seasonal-global-banner[data-season="chuseok"] {
+    background: linear-gradient(90deg, #55452f, #9a7045 58%, #ba8a50);
+}
+
+.seasonal-global-banner__mark {
+    width: 34px;
+    height: 34px;
+    border: 2px solid rgba(255, 255, 255, 0.72);
+    border-radius: 50%;
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.24);
+}
+
+.seasonal-global-banner__copy {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+}
+
+.seasonal-global-banner__copy strong {
+    font-size: 14px;
+}
+
+.seasonal-global-banner__copy span {
+    overflow: hidden;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.86;
+}
+
+.seasonal-global-banner__link {
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 5px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.seasonal-global-banner__link:hover,
+.seasonal-global-banner__link:focus-visible {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+body.seasonal-global-new-year .navbar,
+body.seasonal-global-christmas .navbar,
+body.seasonal-global-chuseok .navbar {
+    top: 74px;
+}
+
+.seasonal-ambient {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 85;
+    width: 210px;
+    height: 96px;
+    pointer-events: none;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.seasonal-ambient__badge {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    display: grid;
+    max-width: 210px;
+    gap: 3px;
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 6px;
+    color: #fff;
+    background: rgba(22, 28, 38, 0.82);
+    box-shadow: 0 8px 24px rgba(20, 25, 35, 0.16);
+    backdrop-filter: blur(8px);
+}
+
+.seasonal-ambient__badge strong {
+    font-size: 12px;
+}
+
+.seasonal-ambient__badge time {
+    color: #fff1ad;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+.seasonal-ambient[data-season="christmas"] {
+    background: linear-gradient(145deg, rgba(11, 69, 70, 0.12), transparent);
+}
+
+.seasonal-ambient[data-season="newYear"] {
+    background: radial-gradient(circle at 72% 25%, rgba(255, 198, 92, 0.28), transparent 38%);
+}
+
+.seasonal-ambient[data-season="chuseok"] {
+    background: radial-gradient(circle at 72% 25%, rgba(255, 239, 188, 0.25), transparent 38%);
+}
+
+.global-snowflake {
+    position: absolute;
+    top: -10px;
+    left: var(--global-x);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff;
+    animation: global-snow 5s var(--global-delay) linear infinite;
+}
+
+.global-spark {
+    position: absolute;
+    right: var(--global-x);
+    bottom: 16px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffe39a;
+    box-shadow: 0 0 14px #ffba5c;
+    animation: global-spark 2.4s var(--global-delay) ease-out infinite;
+}
+
+.global-moon {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #fff1c7;
+    box-shadow: 0 0 24px rgba(255, 241, 199, 0.8);
+}
+
+@keyframes global-snow {
+    to { transform: translateY(112px); }
+}
+
+@keyframes global-spark {
+    0% { transform: scale(0.2); opacity: 0; }
+    35% { opacity: 1; }
+    100% { transform: translateY(-54px) scale(1.2); opacity: 0; }
+}
+
 .server-notice__countdown {
     flex: 0 0 auto;
     color: #9a501e;
@@ -334,6 +523,44 @@ footer {
 }
 
 @media (max-width: 720px) {
+    body.seasonal-global-new-year .navbar,
+    body.seasonal-global-christmas .navbar,
+    body.seasonal-global-chuseok .navbar {
+        top: 82px;
+    }
+
+    .seasonal-global-banner {
+        grid-template-columns: 30px minmax(0, 1fr) auto;
+        min-height: 68px;
+        gap: 8px;
+        padding: 8px 12px;
+    }
+
+    .seasonal-global-banner__mark {
+        width: 28px;
+        height: 28px;
+    }
+
+    .seasonal-global-banner__copy span {
+        display: none;
+    }
+
+    .seasonal-global-banner__link {
+        width: 34px;
+        min-width: 34px;
+        padding: 0;
+        font-size: 0;
+    }
+
+    .seasonal-global-banner__link::after {
+        content: "보기";
+        font-size: 11px;
+    }
+
+    #seasonal-global-time {
+        grid-column: 2;
+        grid-row: 2;
+    }
     .navbar {
         top: 12px;
         width: calc(100% - 24px);

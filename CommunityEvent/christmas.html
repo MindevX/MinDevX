@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>크리스마스 이벤트 | MinDevX</title>
+    <link rel="stylesheet" href="../index.css">
+    <link rel="stylesheet" href="seasonal-events.css">
+    <link rel="modulepreload" href="../js/seasonal-events.js">
+</head>
+<body class="seasonal-page christmas-page" data-seasonal-event="christmas">
+    <header class="site-header"><nav id="navbar-root" aria-live="polite"></nav></header>
+    <main class="seasonal-main">
+        <section class="seasonal-hero christmas-hero" data-event-content="christmas">
+            <div class="snow-field" aria-hidden="true"></div>
+            <div class="christmas-copy">
+                <p class="seasonal-eyebrow">MERRY CHRISTMAS</p>
+                <h1>겨울밤을 함께 빛내요</h1>
+                <p id="christmas-message">따뜻한 불빛이 크리스마스의 기억을 만듭니다.</p>
+            </div>
+            <div class="christmas-tree" id="christmas-tree" aria-label="크리스마스 트리">
+                <div class="tree-star" aria-hidden="true">★</div>
+                <div class="tree-layer tree-layer--top"></div>
+                <div class="tree-layer tree-layer--middle"></div>
+                <div class="tree-layer tree-layer--bottom"></div>
+                <div class="tree-trunk"></div>
+            </div>
+            <div class="christmas-countdown" id="christmas-countdown" hidden>
+                <span>새해까지</span>
+                <strong id="christmas-countdown-value">00:00:00</strong>
+            </div>
+        </section>
+        <section class="seasonal-hero" data-event-unavailable="christmas" hidden>
+            <div class="seasonal-copy">
+                <p class="seasonal-eyebrow">CHRISTMAS EVENT</p>
+                <h1>이벤트 기간이 아닙니다</h1>
+            </div>
+        </section>
+    </main>
+    <footer id="footer-root" aria-live="polite"></footer>
+    <script type="module" src="../index.js?v=2027-events-3"></script>
+</body>
+</html>

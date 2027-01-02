@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>새해 이벤트 | MinDevX</title>
+    <link rel="stylesheet" href="../index.css">
+    <link rel="stylesheet" href="seasonal-events.css">
+    <link rel="modulepreload" href="../js/seasonal-events.js">
+</head>
+<body class="seasonal-page new-year-page" data-seasonal-event="new-year">
+    <header class="site-header"><nav id="navbar-root" aria-live="polite"></nav></header>
+    <main class="seasonal-main">
+        <section class="seasonal-hero" data-event-content="newYear">
+            <div class="new-year-sun" aria-hidden="true"><span></span></div>
+            <div class="seasonal-sky-stars" aria-hidden="true"></div>
+            <div class="seasonal-copy">
+                <p class="seasonal-eyebrow">HAPPY NEW YEAR</p>
+                <h1>새해 복 많이 받으세요</h1>
+                <p>따뜻한 새해의 빛과 함께 MinDevX가 새로운 시작을 응원합니다.</p>
+            </div>
+            <button class="bell-button" id="bell-button" type="button" aria-label="제야의 종 울리기">
+                <span class="bell-rope"></span>
+                <span class="bell-body"><span class="bell-clapper"></span></span>
+            </button>
+            <div class="bell-count" id="bell-count" aria-live="polite">0 / 33</div>
+            <div class="firework-field" aria-hidden="true"></div>
+        </section>
+        <section class="seasonal-hero" data-event-unavailable="newYear" hidden>
+            <div class="seasonal-copy">
+                <p class="seasonal-eyebrow">NEW YEAR EVENT</p>
+                <h1>이벤트 기간이 아닙니다</h1>
+            </div>
+        </section>
+    </main>
+    <footer id="footer-root" aria-live="polite"></footer>
+    <script type="module" src="../index.js?v=2027-events-3"></script>
+</body>
+</html>
