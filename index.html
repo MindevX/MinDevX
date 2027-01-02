@@ -5,21 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MinDevX</title>
     <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="home.css">
 </head>
-<body>
+<body class="home-page">
     <header class="site-header">
         <nav id="navbar-root" aria-live="polite"></nav>
     </header>
     <main>
-        <section class="hero">
-            <p class="hero__eyebrow">MindevX</p>
-            <h1>Welcome to MindevX</h1>
-            <p>현재 리워크 중입니다.</p>
-        </section>
+        <div class="home-layout">
+            <section class="hero home-banner" aria-labelledby="home-title">
+                <div class="home-banner__copy">
+                    <p class="hero__eyebrow">MindevX</p>
+                    <h1 id="home-title">Welcome to MindevX</h1>
+                    <p class="home-banner__lead">현재 리워크 중입니다.</p>
+                </div>
+                <div class="home-banner__visual">
+                    <img src="./assets/images/MinDevX-banner-1.png" alt="MinDevX 별과 로고가 있는 배너 이미지">
+                </div>
+            </section>
+            <aside class="home-news" aria-labelledby="home-news-heading">
+                <div class="home-news__heading">
+                    <div>
+                        <p class="home-news__eyebrow">Updates</p>
+                        <h2 id="home-news-heading">뉴스</h2>
+                    </div>
+                    <a class="home-news__all" href="./news.html">전체 보기</a>
+                </div>
+                <p class="home-news__status" id="home-news-status" role="status">뉴스를 불러오는 중입니다.</p>
+                <div class="home-news__list" id="home-news-list"></div>
+            </aside>
+        </div>
     </main>
-    <footer>
-        <p class="footer-copyright">© Copyright 2027 MindevX</p>
-    </footer>
+    <footer id="footer-root" aria-live="polite"></footer>
     <script src="index.js"></script>
 </body>
 </html>

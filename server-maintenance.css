@@ -1,0 +1,139 @@
+.server-maintenance-page {
+    background: #f1f3f5;
+}
+
+.maintenance-main {
+    display: grid;
+    min-height: calc(100vh - 150px);
+    place-items: center;
+    padding: 112px 24px 56px;
+}
+
+.maintenance-panel {
+    width: min(100%, 760px);
+    padding: 42px;
+    border: 1px solid #d9dee3;
+    border-top: 5px solid #d7833e;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 18px 45px rgba(31, 42, 49, 0.08);
+}
+
+.maintenance-panel__eyebrow {
+    margin: 0 0 14px;
+    color: #64717a;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.maintenance-status {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    margin: 0 0 16px;
+    padding: 0 11px;
+    border-radius: 4px;
+    color: #8b4a1e;
+    background: #fff0e2;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.maintenance-panel h1 {
+    margin: 0 0 12px;
+    color: #1d2b33;
+    font-size: 34px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.maintenance-description {
+    margin: 0;
+    color: #596871;
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.maintenance-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 30px 0 24px;
+}
+
+.maintenance-metric {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #e2e6e9;
+    border-radius: 5px;
+    background: #fafbfc;
+}
+
+.maintenance-metric dt {
+    margin-bottom: 8px;
+    color: #687780;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.maintenance-metric dd {
+    margin: 0;
+    color: #23343c;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.maintenance-metric--primary {
+    border-color: #e8c8ac;
+    background: #fff9f4;
+}
+
+.maintenance-metric--primary dd {
+    color: #9a501e;
+    font-size: 24px;
+}
+
+.maintenance-refresh {
+    border-color: #354c57;
+    background: #354c57;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.maintenance-refresh:hover {
+    background: #263b45;
+    box-shadow: none;
+}
+
+.maintenance-load-error {
+    margin: 18px 0 0;
+    color: #9a342c;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+    .maintenance-main {
+        min-height: calc(100vh - 130px);
+        padding: 96px 16px 40px;
+    }
+
+    .maintenance-panel {
+        padding: 28px 20px;
+    }
+
+    .maintenance-panel h1 {
+        font-size: 28px;
+    }
+
+    .maintenance-metrics {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+        margin-top: 24px;
+    }
+}

@@ -1,0 +1,16 @@
+[
+    {
+        "category": "past",
+        "title": "냥냥식당 타이쿤",
+        "description": "냥냥식당 타이쿤은 현재 서비스가 종료되어 플레이할 수 없습니다.",
+        "image": "./assets/images/MinDevX-banner-1.png",
+        "link": "https://nyangnyangrestauranttycoon.pages.dev/"
+    },
+    {
+        "category": "past",
+        "title": "LiteStars",
+        "description": "LiteStars는 현재 서비스가 종료되어 플레이할 수 없습니다.",
+        "image": "",
+        "link": "https://litestar.pages.dev/"
+    }
+]

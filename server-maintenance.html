@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서버 점검 | MinDevX</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="server-maintenance.css">
+</head>
+<body class="server-maintenance-page">
+    <header class="site-header">
+        <nav id="navbar-root" aria-live="polite"></nav>
+    </header>
+    <main class="maintenance-main">
+        <section class="maintenance-panel" aria-labelledby="maintenance-title">
+            <p class="maintenance-panel__eyebrow">MinDevX Service Status</p>
+            <p class="maintenance-status" id="maintenance-status">점검 정보를 불러오는 중</p>
+            <h1 id="maintenance-title">서버 점검 안내</h1>
+            <p class="maintenance-description" id="maintenance-description">점검 정보를 확인하고 있습니다.</p>
+            <dl class="maintenance-metrics">
+                <div class="maintenance-metric maintenance-metric--primary">
+                    <dt id="maintenance-remaining-label">남은 시간</dt>
+                    <dd id="maintenance-remaining">--:--:--</dd>
+                </div>
+                <div class="maintenance-metric">
+                    <dt>연장 시간</dt>
+                    <dd id="maintenance-extension">--</dd>
+                </div>
+                <div class="maintenance-metric">
+                    <dt>예정 종료 시각 (KST)</dt>
+                    <dd id="maintenance-expected-end">--</dd>
+                </div>
+                <div class="maintenance-metric">
+                    <dt>마지막 확인 (KST)</dt>
+                    <dd id="maintenance-updated">--</dd>
+                </div>
+            </dl>
+            <button class="button maintenance-refresh" id="maintenance-refresh" type="button">새로고침</button>
+            <p class="maintenance-load-error" id="maintenance-load-error" role="alert" hidden>점검 정보를 불러오지 못했습니다. 네트워크를 확인하고 새로고침해 주세요.</p>
+        </section>
+    </main>
+    <footer id="footer-root" aria-live="polite"></footer>
+    <script src="index.js"></script>
+</body>
+</html>

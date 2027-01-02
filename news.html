@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>뉴스 | MinDevX</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="news.css">
+</head>
+<body class="news-page">
+    <header class="site-header">
+        <nav id="navbar-root" aria-live="polite"></nav>
+    </header>
+    <main>
+        <section class="hero">
+            <p class="hero__eyebrow">News</p>
+            <h1>뉴스</h1>
+            <p>MinDevX의 업데이트와 소식을 확인하세요.</p>
+        </section>
+        <section class="news-section" aria-labelledby="news-heading">
+            <h2 id="news-heading">최신 소식</h2>
+            <p class="news-status" id="news-status" role="status">뉴스를 불러오는 중입니다.</p>
+            <div class="news-list" id="news-list"></div>
+        </section>
+    </main>
+    <footer id="footer-root" aria-live="polite"></footer>
+    <script src="index.js"></script>
+</body>
+</html>
